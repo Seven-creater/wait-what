@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停一下</title>
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<p id="small">这个页面要在电脑上用。<br>讲解和问答要并排放着，手机屏幕放不下。</p>
+<div id="app">
+<nav id="shelf" aria-label="我的内容">
+  <div class="row">
+    <button class="plain" id="fold" aria-label="收起内容栏" aria-expanded="true">☰</button>
+    <button class="go" id="fresh" aria-label="新建内容">＋<span> 新建</span></button>
+  </div>
+  <div id="docs"></div>
+  <div id="sync"></div>
+</nav>
+
+<main id="start" hidden>
+  <h1>把看不懂的内容贴进来</h1>
+  <p class="lead">哪里不懂就选哪里，想怎么问就怎么问。讲解一直在原来的位置，不会被追问冲走。</p>
+  <textarea id="material" aria-label="学习内容" placeholder="课本、论文、笔记、老师发的资料，整段贴进来。也可以把 PDF、图片拖进来，或者贴一个网址。"></textarea>
+  <p id="bringNote" class="none" role="status"></p>
+  <input type="file" id="file" accept=".pdf,.txt,.md,image/*" hidden>
+  <input id="wish" aria-label="对讲解的要求" placeholder="想让它怎么讲？可以不填。比如：我是零基础 / 只讲重点 / 用英文讲">
+  <div class="row">
+    <button class="plain" id="pickFile">选文件</button>
+    <span id="samples" class="row"></span>
+    <button class="go push" id="begin">开始讲</button>
+  </div>
+  <p id="startError" class="err" role="alert" style="margin:0"></p>
+</main>
+
+<div id="desk" hidden>
+  <header><b>停一下</b>
+    <div class="tabs" role="group" aria-label="左边显示什么"><button id="seeBook">讲解</button><button id="seeOrigin">原文</button></div>
+    <nav id="outline" aria-label="讲解目录"></nav>
+    <button class="plain" id="save">导出笔记</button>
+  </header>
+  <section id="left" aria-label="主讲解">
+    <div class="sheet" id="book" data-zone></div>
+    <div class="sheet" id="origin" data-zone hidden><article></article></div>
+    <div id="more"><form>
+      <textarea id="question" aria-label="继续主线" placeholder="接着问下一个问题，或者说“更简单地重讲一遍”"></textarea>
+      <button class="send" aria-label="接着讲" title="接着讲（回车）"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6a4 4 0 0 1-4 4H5"/><path d="M9 10l-5 5 5 5"/></svg></button>
+    </form></div>
+  </section>
+  <div class="grip" id="gripX" role="separator" aria-orientation="vertical" aria-label="调左右宽度" tabindex="0"></div>
+  <aside id="right">
+    <section id="ask" aria-label="提问">
+      <div id="picked"></div>
+      <div id="asking"><textarea id="mine" rows="1" aria-label="你的问题"></textarea><div id="quick"></div></div>
+    </section>
+    <section class="pane" id="threads" aria-label="问过的问题">
+      <h2>问过的问题</h2>
+      <p class="none">答案会在这里，一个问题一条，点标题就能展开或收起。</p>
+      <div></div>
+    </section>
+  </aside>
+</div>
+</div>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

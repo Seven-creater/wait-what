@@ -1,0 +1,137 @@
+:root{color-scheme:light dark;--page:#ffffff;--side:#f4f6f5;--ink:#1c2126;--soft:#5c666e;--line:#d9dfdc;--hover:#eaefec;
+--step:#2a4fa3;--step-bg:#dfe8fb;--bad:#a3341f;--go:#1c2126;--go-ink:#ffffff;
+--ui:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;--book:"Songti SC","Noto Serif CJK SC",serif}
+@media(prefers-color-scheme:dark){:root{--page:#171a1c;--side:#1e2225;--ink:#e6e9e8;--soft:#9aa5a9;--line:#33393d;--hover:#2a3034;
+--step:#9db8f5;--step-bg:#2b3b60;--bad:#f0927c;--go:#e6e9e8;--go-ink:#171a1c}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.7 var(--ui);-webkit-font-smoothing:antialiased}
+button,textarea,input{font:inherit;color:inherit}
+button{background:none;border:1px solid var(--line);border-radius:7px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--hover)}
+:is(button,textarea,input,[role=separator]):focus-visible{outline:2px solid var(--step);outline-offset:1px}
+button.go{background:var(--go);color:var(--go-ink);border-color:var(--go)}button.go:hover{opacity:.88}
+button.plain{border-color:transparent;color:var(--soft);padding:5px 8px}
+textarea,input{width:100%;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:8px 12px;line-height:1.5}
+textarea{resize:vertical}
+[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.push{margin-left:auto}
+.none{color:var(--soft);margin:0}.err{color:var(--bad)}
+
+/* 外框 */
+#app{display:flex;height:100vh}#start,#desk{flex:1;min-width:0}
+
+/* 内容栏 */
+#shelf{width:224px;flex:none;display:flex;flex-direction:column;gap:10px;padding:10px 8px;background:var(--side);border-right:1px solid var(--line);overflow:hidden}
+#shelf>.row{flex-wrap:nowrap}#fresh{flex:1}#fold{padding:5px 9px}
+#docs{overflow-y:auto;display:grid;align-content:start;gap:1px}#docs>p{padding:4px 8px;font-size:13px}
+.doc{display:flex;align-items:center;gap:8px;border-radius:7px;min-width:0}.doc:hover,.doc[aria-current=true]{background:var(--hover)}
+.doc .title{flex:1;min-width:0;border:0;padding:6px 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;font-size:14px;background:none}
+.doc small{color:var(--soft);font-size:12px;flex:none}
+.doc .kill{border:0;padding:2px 7px;color:var(--soft);opacity:0}
+.doc:hover .kill,.doc .kill:focus-visible,.doc .kill.sure{opacity:1}.doc .kill.sure{color:var(--bad)}
+#shelf.folded{width:54px}#shelf.folded>.row{flex-direction:column}
+#shelf.folded #docs,#shelf.folded #fresh span,#shelf.folded #sync{display:none}
+#sync{margin-top:auto;display:grid;gap:4px;font-size:12.5px;color:var(--soft);padding:6px 4px 2px}
+#sync p{margin:0}#sync button{font-size:12.5px;padding:2px 4px;text-align:left;white-space:normal}#sync input{font-size:13px;padding:5px 8px}
+#sync form { flex-wrap: nowrap; gap: 4px }
+#sync form input { flex: 1; min-width: 0; width: auto }
+#sync form button { flex: none; padding: 4px 8px }
+
+/* 开始页 */
+#start{height:100vh;overflow-y:auto;display:grid;align-content:center;justify-content:center;padding:40px 24px;grid-template-columns:minmax(0,680px);gap:12px}
+#start h1{font:600 34px/1.3 var(--book);margin:0}
+#start .lead{margin:0 0 8px;color:var(--soft);max-width:38em}
+#material{height:220px;padding:12px 14px;line-height:1.7}
+#bringNote{margin:0;font-size:14px}
+#start.over #material{outline:2px dashed var(--step);outline-offset:3px}   /* 拖文件进来时 */
+
+/* 学习页 */
+#desk{height:100vh;overflow:hidden;display:grid;grid-template:auto minmax(0,1fr)/minmax(280px,var(--split,55%)) 7px minmax(300px,1fr)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:8px 20px;border-bottom:1px solid var(--line)}
+header b{font:600 18px/1.4 var(--book)}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}
+.tabs button{border:0;padding:2px 12px;border-radius:6px;font-size:14px;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:var(--hover);color:var(--ink)}
+#outline{display:flex;gap:2px;min-width:0;overflow-x:auto;flex:1}#outline button{font-size:13px;border:0;color:var(--soft);padding:4px 9px}
+.grip{background:var(--side);border:0 solid var(--line);touch-action:none}.grip:hover,.grip:focus-visible{background:var(--step-bg)}
+#gripX{cursor:col-resize;border-width:0 0 0 1px}
+
+/* 左栏：讲解 */
+#left{display:flex;flex-direction:column;min-height:0;min-width:0}
+.sheet,.pane{position:relative}
+.sheet{flex:1;overflow-y:auto;padding:30px clamp(20px,4vw,64px) 60px}
+.sheet article{max-width:36em;margin:0 auto 46px;font:18px/1.95 var(--book)}
+.sheet article+article:last-child{min-height:calc(100vh - 190px)}
+.sheet h2{font-size:25px;line-height:1.4;margin:0 0 20px}.sheet h3{font-size:20px;margin:26px 0 12px}
+.sheet p,.sheet blockquote{margin:0 0 17px}
+.asked-for{font:14px/1.6 var(--ui);color:var(--soft);margin:0 0 8px}
+#more{border-top:1px solid var(--line);padding:10px clamp(20px,4vw,64px)}
+#more form{max-width:650px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+#more textarea{height:38px;resize:none;padding:7px 11px}
+
+/* 回车按钮：三个输入框共用 */
+.send{flex:none;width:38px;height:38px;padding:0;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;color:var(--soft);background:var(--page)}
+.send svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:is(#more form,#asking,.again):has(textarea:not(:placeholder-shown)) .send{background:var(--go);border-color:var(--go);color:var(--go-ink)}
+.again .send{width:36px;height:36px}
+
+/* 右栏：提问区 */
+#right{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;min-width:0;background:var(--side)}
+#ask{padding:7px 14px 9px;border-bottom:1px solid var(--line);background:var(--page);display:grid;gap:5px}
+#picked{height:22px;display:flex;align-items:center;font-size:13px;line-height:22px;color:var(--soft);overflow:hidden}
+#picked .none{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick{display:flex;gap:6px;align-items:center;min-width:0;flex:1;border-left:3px solid var(--step);padding-left:8px}
+.pick .line{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.pick small{flex:none}.pick button{border:0;padding:0 5px;color:var(--soft);line-height:20px}
+#asking{display:flex;gap:6px;align-items:flex-end}
+#mine{flex:1;height:38px;min-height:38px;max-height:150px;resize:none;overflow-y:auto;padding:7px 11px}
+#quick{display:flex;gap:6px;flex:none}
+::highlight(picked){background:var(--step-bg)}
+
+/* 右栏：问过的问题 */
+.pane{min-height:0;overflow-y:auto;padding:4px 18px 16px}
+.pane>h2{font-size:14px;font-weight:600;margin:0;padding:8px 0 4px;position:sticky;top:-4px;background:var(--side);z-index:1}
+#threads>h2{color:var(--step)}
+.item{border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.head{display:flex;gap:8px;align-items:baseline;width:100%;border:0;border-radius:0;padding:8px 0;text-align:left;white-space:normal}
+.head:hover{background:none}.head::before{content:"›";color:var(--soft);transition:transform .15s;flex:none}
+.head[aria-expanded=true]::before{transform:rotate(90deg)}
+.head b{font-weight:600;flex:0 1 auto;min-width:0;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head[aria-expanded=true] b{white-space:normal;max-width:none}
+.head span{flex:1;min-width:0;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in{padding:0 0 12px 15px}
+.from{border:0;border-left:3px solid var(--line);border-radius:0;padding:1px 0 1px 10px;margin:0 0 9px;text-align:left;white-space:normal;color:var(--soft);font-size:13px;line-height:1.55;display:block;width:100%}
+.clip{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.q>p:only-child{margin-top:12px}.q .from{margin:12px 0 4px}.q p{font-weight:600;margin:12px 0 6px}.q .from+p{margin-top:0}
+[data-turn],.item{scroll-margin-top:38px}
+.answer{font-size:15.5px;line-height:1.8}.answer p,.answer blockquote{margin:0 0 10px}
+.answer h2,.answer h3{font-size:16px;font-weight:600;margin:14px 0 6px}
+.answer .back{color:var(--soft);border-top:1px dashed var(--line);padding-top:9px}
+.picked-here:not(:empty){margin-top:10px;font-size:13px;line-height:22px;color:var(--soft)}.picked-here .pick{max-width:100%}
+.again{display:flex;gap:7px;margin-top:10px;align-items:flex-end}
+.again textarea{height:36px;padding:6px 11px;font-size:14px;resize:none}
+p.tight.tight{margin-bottom:2px}
+
+/* 正在想：一个呼吸的小圆点 */
+.wait::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--step);margin-right:9px;animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{50%{opacity:.2}}@media(prefers-reduced-motion:reduce){.wait::before{animation:none}}
+
+/* 下划线和原话链接 */
+.asked{text-decoration:underline;text-decoration-color:var(--step);text-decoration-thickness:1.5px;text-underline-offset:.32em;cursor:pointer}
+.answer .asked{cursor:text}
+a.cite{color:inherit;text-decoration:underline dotted var(--step);text-decoration-thickness:1.5px;text-underline-offset:.3em;border-radius:3px}
+a.cite::after{content:"↩";color:var(--step);font-size:.78em;margin-left:2px}a.cite:hover{background:var(--step-bg)}
+
+/* 代码、引用、表格、公式 */
+pre{font:13.5px/1.6 ui-monospace,Menlo,monospace;background:var(--page);border:1px solid var(--line);border-radius:8px;padding:11px 13px;overflow-x:auto;margin:0 0 14px}
+code{font:.88em ui-monospace,Menlo,monospace;background:var(--hover);border-radius:4px;padding:1px 5px}pre code{background:none;padding:0;font:inherit}
+blockquote{border-left:3px solid var(--line);padding-left:12px;margin:0;color:var(--soft)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.grid{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;font:14px/1.6 var(--ui)}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top;min-width:4.5em}th{font-weight:600;background:var(--hover)}
+.hold{white-space:nowrap}.math{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+
+/* 手机：只提示 */
+#small{display:none}
+@media(max-width:760px){#app{display:none}#small{display:grid;place-content:center;min-height:100vh;padding:32px;margin:0;text-align:center;color:var(--soft);font:17px/1.8 var(--ui)}}

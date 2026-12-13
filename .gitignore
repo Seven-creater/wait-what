@@ -1,0 +1,5 @@
+数据/
+.env.local
+用时记录.jsonl
+.DS_Store
+.screenshots/
