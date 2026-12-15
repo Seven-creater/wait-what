@@ -56,6 +56,7 @@ HOST = os.getenv("HOST", "127.0.0.1")
 DAILY_ASKS = int(os.getenv("DAILY_ASKS", 300))       # 每个同步码每天能问几次
 PER_NETWORK = int(os.getenv("PER_NETWORK", 5))      # 同一个网络（IP）最多是上面的几倍
 DAILY_TOKENS = int(os.getenv("DAILY_TOKENS", 10000000))   # 全站每天的 token 上限
+DAILY_FEEDBACK = int(os.getenv("DAILY_FEEDBACK", 20))      # 同一个网络每天最多交几条反馈
 BEHIND_PROXY = os.getenv("BEHIND_PROXY") == "1"     # 放在 Nginx 后面时设成 1，IP 从 X-Forwarded-For 取
 STORE = Path(os.getenv("STORE", ROOT / "数据" / "存档.db"))   # 存档文件放哪
 

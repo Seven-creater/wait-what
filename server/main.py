@@ -86,11 +86,13 @@ class Page(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?")[0]
-        if path not in ("/api/ask", "/api/me", "/api/read") or not self.allowed():
+        if path not in ("/api/ask", "/api/me", "/api/read", "/api/feedback") or not self.allowed():
             return self.send(404, "text/plain", "没有这个接口".encode())
         network = self.network()
         if path == "/api/me":
             return self.me(network)                       # 见 04
+        if path == "/api/feedback":
+            return self.feedback(network)                 # 反馈不用同步码，也不记同步码
         code = storage.tidy_code(self.headers.get("X-Sync-Code"))
         if not storage.known(code):
             if path == "/api/read":
@@ -109,6 +111,27 @@ class Page(BaseHTTPRequestHandler):
         except storage.Refused as error:
             return self.reply(429, {"error": str(error)})
         return self.reply(200, {"code": code, "left": storage.left(code)})
+
+    def feedback(self, network):
+        """收一条反馈。选项只能是 storage.FEEDBACK 里列出的，没答的存空；文字去掉首尾空白，最多 500 字。"""
+        try:
+            request = self.body(20_000)
+            if not isinstance(request, dict) or not isinstance(request.get("answers"), dict):
+                raise ValueError("反馈格式不对。")
+            answers = {key: request["answers"].get(key, "") for key in storage.FEEDBACK}
+            if any(answers[key] != "" and answers[key] not in options for key, options in storage.FEEDBACK.items()):
+                raise ValueError("反馈格式不对。")
+            text = request.get("text") or ""
+            if not isinstance(text, str):
+                raise ValueError("反馈格式不对。")
+            storage.feedback(network, answers, text.strip()[:500])
+        except storage.Refused as error:
+            return self.reply(429, {"error": str(error)})
+        except ValueError as error:
+            return self.reply(400, {"error": str(error) if not isinstance(error, json.JSONDecodeError) else "反馈格式不对。"})
+        except Exception:
+            return self.reply(500, {"error": "这次没存上，再试一次。"})
+        self.reply(200, {"ok": True})
 
     def docs(self, path):
         code = storage.tidy_code(self.headers.get("X-Sync-Code"))

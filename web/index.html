@@ -17,6 +17,7 @@
   </div>
   <div id="docs"></div>
   <div id="sync"></div>
+  <button class="plain" id="feedback">反馈</button>
 </nav>
 
 <main id="start" hidden>
@@ -62,6 +63,18 @@
   </aside>
 </div>
 </div>
+
+<dialog id="feedbackBox" aria-labelledby="feedbackTitle">
+  <button class="plain" id="feedbackShut" aria-label="关闭" title="关闭">×</button>
+  <h2 id="feedbackTitle">说说这次用得怎么样</h2>
+  <div id="feedbackBody">
+    <div id="feedbackQuestions"></div>
+    <textarea id="feedbackText" maxlength="500" aria-label="还有什么想说的" placeholder="还有什么想说的？可以不填"></textarea>
+    <p id="feedbackError" class="err" role="alert" hidden></p>
+    <div class="row"><button class="go push" id="feedbackSend" disabled>提交</button></div>
+  </div>
+  <p id="feedbackThanks" hidden>谢谢你的反馈！</p>
+</dialog>
 <script type="module" src="/js/main.js"></script>
 </body>
 </html>

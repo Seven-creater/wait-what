@@ -10,6 +10,7 @@ import { cloud, place, store } from "./store.js"
 import "./select.js"
 import "./bring.js"
 import "./notes.js"
+import "./feedback.js"
 
 export function draw() {
   const started = state.app.sections.length > 0

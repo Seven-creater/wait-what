@@ -5,12 +5,19 @@ import sqlite3
 import time
 from contextlib import contextmanager
 
-from config import DAILY_ASKS, DAILY_TOKENS, PER_NETWORK, STORE
+from config import DAILY_ASKS, DAILY_FEEDBACK, DAILY_TOKENS, PER_NETWORK, STORE
 
 SCHEMA = """create table if not exists codes(code text primary key, made real);
 create table if not exists docs(code text, id text, edited real, gone int default 0, body text, primary key(code, id));
 create table if not exists used(who text, day text, asks int default 0, made int default 0, primary key(who, day));
-create table if not exists spent(day text primary key, tokens int default 0);"""
+create table if not exists spent(day text primary key, tokens int default 0);
+create table if not exists feedback(at real, what text, smooth text, vs_chat text, again text, text text, network text);"""
+
+# 反馈的四道题和各自的选项。服务器只收这些选项，没答的存空。顺序也是打印统计时的顺序
+FEEDBACK = {"what": ["课程资料", "论文或技术文档", "面试题", "其他"],
+            "smooth": ["很顺", "还行", "不顺"],
+            "vs_chat": ["停一下", "差不多", "聊天框"],
+            "again": ["会", "看情况", "不会"]}
 
 
 def setup():
@@ -97,3 +104,13 @@ def left(code):
     with db() as con:
         row = con.execute("select asks from used where who=? and day=?", (f"c:{code}", today())).fetchone() or (0,)
     return {"asks": max(0, DAILY_ASKS - row[0])}
+
+
+def feedback(network, answers, text):
+    """存一条反馈。不记同步码，也不记学习内容。同一个网络一天最多 DAILY_FEEDBACK 条，多了抛 Refused。"""
+    dawn = time.mktime(time.strptime(today(), "%Y-%m-%d"))   # 今天零点，at 是 1970 年到现在的秒数
+    with db() as con:
+        if con.execute("select count(*) from feedback where network=? and at>=?", (network, dawn)).fetchone()[0] >= DAILY_FEEDBACK:
+            raise Refused("今天提交得太多了，明天再来。")
+        con.execute("insert into feedback(at, what, smooth, vs_chat, again, text, network) values(?, ?, ?, ?, ?, ?, ?)",
+                    (time.time(), *(answers[key] for key in FEEDBACK), text, network))
